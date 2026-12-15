@@ -1,0 +1,86 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+    font-size: 3rem;
+    text-align: center;
+    margin: 50px;
+}
+
+form {
+    width: 400px;
+    margin: 0 auto;
+    background-color: #f0f0f0;
+    padding: 10px;
+    border-radius: 25px;
+}
+
+fieldset {
+    border-radius: 20px;
+    border: solid 1px #999;
+    padding: 20px;
+    background-color: #6b9b7b;
+    color: white;
+}
+
+input {
+    border-radius: 10px;
+    margin: 0 5px;
+    border: solid 1px #bbb;
+    height: 30px;
+}
+
+button {
+    border-radius: 10px;
+    margin: 0 5px;
+    border: solid 1px #bbb;
+    height: 30px;
+}
+
+select {
+    border-radius: 10px;
+    margin: 0 5px;
+    border: solid 1px #bbb;
+    height: 30px;
+}
+
+hr {
+    margin: 25px 0;
+}
+
+a {
+    color: #6b9b7b;
+    font-size: 1.3rem;
+}
+
+p {
+    font-size: 1.2rem;
+    margin: 20px;
+}
+
+table {
+    border: solid 2px #999;
+    border-radius: 15px;
+    margin: 20px auto;
+}
+
+table thead {
+    height: 40px;
+}
+table th {
+    border-radius: 10px;
+    background-color: #6b9b7b;
+    border: none;
+    color: r;
+}
+
+table td {
+    width: 80px;
+    padding: 8px;
+    border: white;
+}
+
+table td:first-child {
+    width: 160px;
+}

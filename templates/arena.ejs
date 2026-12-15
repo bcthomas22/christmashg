@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunger Games Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Hunger games arena</h1>
+
+    <%- tributes %>
+
+    <%- logs %> 
+
+    <hr>
+    <a href="/">HOME</a>
+    <button onclick="goToMyTribute()">View your tribute</a>
+
+    <script>
+        if(<%- nextRefresh %> !== null){
+            setTimeout(() => {
+                window.location.reload();
+            }, <%- nextRefresh %>);
+        }
+
+        function goToMyTribute() {
+            const name = localStorage.getItem("myName");
+            if(!name) return;
+
+            window.location.href = `/tribute/${name.replaceAll(" ", "-")}`;
+        }
+    </script>
+</body>
+</html>

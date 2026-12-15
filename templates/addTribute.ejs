@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Tribute</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="contents">
+      <h1>Add Tribute</h1>
+
+      <form action="/addTribute" method="post">
+        <fieldset>
+          <label><b>Name:</b> <input id="name" type="text" name="name"></label><br><br>
+          <label><b>Weapon of choice:</b> 
+          <select name="weapon">
+            <option value="a bow">Bow</option>
+            <option value="a sword">Sword</option>
+            <option value="an axe">Axe</option>
+            <option value="throwing knives">Throwing Knives</option>
+            <option value="a slingshot">Slingshot</option>
+            <option value="a crossbow">Crossbow</option>
+            <option value="a machete">Machete</option>
+            <option value="a spear">Spear</option>
+            <option value="their bare fists">Fists</option>
+            <option value="a strategically placed land mine">Land Mine</option>
+          </select>
+          </label><br>
+          <label><b>Color:</b> 
+          <select name="color">
+            <option value="red">Red</option>
+            <option value="orange">Orange</option>
+            <option value="darkgoldenrod">Yellow</option>
+            <option value="green">Green</option>
+            <option value="royalblue">Blue</option>
+            <option value="purple">Purple</option>
+            <option value="teal">Teal</option>
+            <option value="lime">Lime</option>
+            <option value="gray">Gray</option>
+            <option value="palevioletred">Pink</option>
+          </select>
+          </label>
+        </fieldset>
+        <br>
+        <input type="submit" value="Add Player" onclick="addToLocalStorage()">
+      </form>
+    </div>
+
+    <hr>
+    <a href="/">HOME</a>
+
+    <script>
+      const myName = localStorage.getItem("myName");
+      if(myName){
+        document.querySelector("#contents").innerHTML = `
+        <p>You are playing as <strong>${myName}</strong></p><br>
+        <a href="/removeTribute/${myName}" onclick="removeFromLocalStorage()">Leave game</a>
+        `
+      }
+
+      function addToLocalStorage() {
+        const name = document.querySelector("#name").value
+        localStorage.setItem("myName", name);
+      }
+
+      function removeFromLocalStorage() {
+        localStorage.removeItem("myName");
+      }
+    </script>
+</body>
+</html>

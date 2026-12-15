@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launch Room</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Hunger Games Launch Room</h1>
+
+    <h2>Current Tributes: <br><br><%- tributes %></h2>
+    <a href="/addTribute">Join as a tribute!</a> <br>
+    <div id="start"></div>
+    <hr>
+
+    <script>
+        if("<%- tributes %>" !== ""){
+            document.querySelector("#start").innerHTML = `<a href="/begin">Start Game</a>`
+        }
+    </script>
+</body>
+</html>

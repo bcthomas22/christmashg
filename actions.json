@@ -1,0 +1,138 @@
+[
+    {
+        "desc": "[user] fell out of a tree", 
+        "healthAff": -25,
+        "auraAff": -5
+    },{
+        "desc": "[user] ate a poisonous fruit from a bush", 
+        "healthAff": -25
+    },{
+        "desc": "[user] was harmed due to starvation", 
+        "healthAff": -20
+    },{
+        "desc": "[user] was attacked by a bear", 
+        "healthAff": -30
+    },
+
+
+
+    {
+        "desc": "[user] tripped on a stick", 
+        "auraAff": -15,
+        "healthAff": -5
+    },{
+        "desc": "[user] spilled their only source of water on their pants", 
+        "auraAff": -12
+    },{
+        "desc": "[user] tried to attack [other] with [weapon], but missed",
+        "othAuraAff": 5,
+        "auraAff": -18
+    },{
+        "desc": "[user] lost aura for hiding too long", 
+        "auraAff": -15
+    },
+
+
+
+    {
+        "desc": "[user] ran away and found a cozy spot in the woods to sleep and recover", 
+        "healthAff": 25
+    },{
+        "desc": "[user] ate some fruit off a tree to heal", 
+        "healthAff": 20
+    },{
+        "desc": "[user] found a first aid kit and used it to restore some wounds", 
+        "healthAff": 30
+    },{
+        "desc": "[user] found a pond to clean their wounds, drink up, and heal", 
+        "healthAff": 25
+    },
+
+
+
+    {
+        "desc": "[user] gained aura literally just by being [user]",
+        "auraAff": 20
+    },{
+        "desc": "[user] did a trick shot with [weapon] and hit [other]",
+        "auraAff": 30,
+        "othHealthAff": -15
+    },{
+        "desc": "[user] narrowly escaped a falling tree",
+        "auraAff": 25
+    },{
+        "desc": "[user] jumped over a large ravine to escape a bear",
+        "auraAff": 25
+    },
+
+
+
+    {
+        "desc": "[user] attacked [other] with [weapon]", 
+        "othHealthAff": -25
+    },{
+        "desc": "[user] brutally attacked [other] with [weapon]", 
+        "othHealthAff": -30
+    },{
+        "desc": "[user] wounded [other] with [weapon] in style", 
+        "auraAff": 5,
+        "othHealthAff": -20
+    },{
+        "desc": "[user] set up a trap and caught [other] with it", 
+        "othHealthAff": -25
+    },
+
+
+
+    {
+        "desc": "[user] set up a distraction to get away from an attack from [other]", 
+        "auraAff": 10,
+        "othAuraAff": -20
+    },{
+        "desc": "[user] pranked [other] by luring them into a bear burrow", 
+        "othHealthAff": -5,
+        "othAuraAff": -25
+    },{
+        "desc": "[user] threw a stick at [other] from a tree out of spite",
+        "othHealthAff": -5,
+        "othAuraAff": -25
+    },{
+        "desc": "[user] distracted [other] with some leftover food and ran", 
+        "auraAff": 10,
+        "othAuraAff": -30
+    },
+
+
+
+    {
+        "desc": "[user] stumbled upon [other] and decided to share some food", 
+        "othHealthAff": 15
+    },{
+        "desc": "[user] found [other] and applied some bandages to help them", 
+        "othHealthAff": 15
+    },{
+        "desc": "[user] left some of their food lying around and [other] ate all of it", 
+        "othHealthAff": 15
+    },{
+        "desc": "[user] and [other] found a lake and some food to help eachother heal", 
+        "healthAff": 15,
+        "othHealthAff": 15
+    },
+
+
+
+    {
+        "desc": "[user] tried to attack [other] with [weapon], but [other] genuinely tanked it like an absolute unit", 
+        "othAuraAff": 25
+    },{
+        "desc": "[user] and [other] narrowly escaped a bear", 
+        "auraAff": 20,
+        "othAuraAff": 20
+    },{
+        "desc": "[user] helped [other] by giving them some combat tips", 
+        "othAuraAff": 15
+    },{
+        "desc": "[user] tried to attack [other] with [weapon], but [other] managed to deflect it", 
+        "othAuraAff": 20
+    }
+]
