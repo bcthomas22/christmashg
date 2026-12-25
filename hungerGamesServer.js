@@ -194,6 +194,10 @@ router.post("/initGame", async (req, res) => {
     res.redirect("/");
 });
 
+app.get('/ping', (req, res) => {
+  res.status(200).send('OK');
+});
+
 router.get("/begin", (req, res) => {
     gameStarted = true;
     beginHungerGames();
@@ -389,7 +393,7 @@ router.get("/sendHealth/:name", async (req, res) => {
     if (!gameStarted || gameOver || !me || me.health <= 0 || me.nextLoot > new Date()) {
         return res.redirect(`/tribute/${name.replaceAll(" ", "-")}`);
     }
-    const newHealth = clamp(me.health + addNoise(25))
+    const newHealth = clamp(me.health + addNoise(15))
     await Tribute.findByIdAndUpdate(me._id, {
         health: newHealth
     });
@@ -502,7 +506,7 @@ async function offsetAllGifts(tributes) {
 }
 
 async function offsetNextGift(tribute) {
-    const baseOffset = addNoise(gameDurationMs / 6)
+    const baseOffset = addNoise(gameDurationMs / 11)
     const auraMult = 2 * Math.pow(0.5, tribute.aura / 100);
     const offsetMs = baseOffset * auraMult;
     const nextLoot = new Date(Date.now() + offsetMs);
