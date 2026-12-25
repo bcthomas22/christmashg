@@ -32,7 +32,7 @@ const tributeSchema = new mongoose.Schema({
     attack: { amount: { type: Number, default: 0 }, name: { type: String } },
     defense: { amount: { type: Number, default: 0 }, name: { type: String } },
     mobility: { amount: { type: Number, default: 0 }, name: { type: String } },
-    placement: { amount: { type: Number }}
+    placement: { type: Number }
 });
 
 const Tribute = mongoose.model("tributes", tributeSchema);
@@ -47,13 +47,15 @@ const tributeEnemies = new Map();
 
 let startingTime = null;
 let gameDurationMs = null;
+let startTimer = null;
 
 function scheduleGameStart() {
     const delay = startingTime - (new Date());
 
     console.log(startingTime + " " + delay);
 
-    setTimeout(() => {
+    clearTimeout(startTimer);
+    startTimer = setTimeout(() => {
         gameStarted = true;
         beginHungerGames();
     }, Math.max(0, delay));
@@ -188,7 +190,14 @@ router.get("/initGame", (req, res) => res.render("initGame"));
 
 router.post("/initGame", async (req, res) => {
     const { year, month, day, hour, minute, deltaHour, deltaMinute } = req.body;
-    startingTime = new Date(Number(year), Number(month) - 1, Number(day), Number(hour), Number(minute));
+    const start = new Date(Number(year), Number(month) - 1, Number(day), Number(hour), Number(minute));
+    const delay = start - Date.now();
+    console.log("form:", req.body, "start:", start.toString(), "delay:", delay);
+
+    if (!(delay > 0 && delay < 2147483647)) {
+        return res.status(400).send(`Bad start time: ${start.toString()}. <a href="/initGame">Try again</a>`);
+    }
+    startingTime = start;
     gameDurationMs = ((Number(deltaHour) * 60) + Number(deltaMinute)) * 60 * 1000;
     scheduleGameStart();
     res.redirect("/");
@@ -447,6 +456,7 @@ router.get("/reset", async (req, res) => {
     gameRunning = false;
     tributeAlliances.clear();
     tributeEnemies.clear();
+    clearTimeout(startTimer);
     res.redirect("/");
 })
 
@@ -462,6 +472,7 @@ router.get("/resetAll", async (req, res) => {
     gameRunning = false;
     tributeAlliances.clear();
     tributeEnemies.clear();
+    clearTimeout(startTimer);
     res.redirect("/");
 })
 
