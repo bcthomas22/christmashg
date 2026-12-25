@@ -1,0 +1,62 @@
+/* Loaded after launchRoom.css, which supplies the colors, snow, trim and buttons */
+.card {
+    max-width: 480px;
+    margin: 28px auto 0;
+    padding: 24px;
+    border: 3px double var(--gold);
+    border-radius: 16px;
+    background: var(--pine);
+}
+
+form.card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-weight: 700;
+}
+
+input[type="text"] {
+    padding: 12px;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    text-align: center;
+}
+
+fieldset {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px 4px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+legend { margin: 0 auto 12px; }
+
+.swatch {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+.swatch input { position: absolute; opacity: 0; }
+.swatch .bauble { width: 42px; height: 42px; transition: transform 0.15s; }
+.swatch input:checked + .bauble {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 4px var(--gold);
+}
+.swatch input:focus-visible + .bauble { outline: 3px solid #fff; outline-offset: 6px; }
+
+.corn input { width: 20px; height: 20px; vertical-align: middle; accent-color: var(--berry); }
+
+button.button { border: 0; cursor: pointer; font-family: inherit; }
+
+.error {
+    margin: 0;
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--berry);
+}

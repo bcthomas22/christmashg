@@ -4,25 +4,102 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hunger Games Tribute</title>
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700&display=swap">
+    <link rel="stylesheet" href="/launchRoom.css">
+    <link rel="stylesheet" href="/tribute.css">
 </head>
 <body>
-    <h1><%= name %></h1>
+    <div class="snow" aria-hidden="true"></div>
 
-    <%- table %>
-    <%- logs %> <br><br>
+    <main>
+        <span class="bauble" style="--color: <%= color %>"></span>
+        <h1><%= me.name %></h1>
+        <% if (me.health <= 0) { %><p>Fallen tribute</p><% } %>
 
-    <h2>Summary:</h2>
-    <p><%- summary %></p>
+        <dl class="stats">
+            <div><dt><span style="color: <%= color %>"><%- icons.aura %></span> Aura</dt><dd><%= me.aura %></dd></div>
+            <div><dt><span style="color: <%= color %>"><%- icons.health %></span> Health</dt><dd><%= me.health %></dd><meter min="0" max="100" low="30" high="70" optimum="100" value="<%= me.health %>"></meter></div>
+            <div><dt>Kills</dt><dd><%= me.kills %></dd></div>
+        </dl>
+        <p><strong>Allies:</strong> <%= allies || "none" %></p>
+        <p><strong>Enemies:</strong> <%= enemies || "none" %></p>
 
-    <hr>
-    <a href="/">HOME</a>
+        <% if (playing) { %>
+            <div class="timers">
+                <div>Next move <span class="timer" role="timer" data-ms="<%= nextMoveMs %>" data-done="Any second">--:--</span></div>
+                <div>Next gift <span class="timer" role="timer" data-ms="<%= nextGiftMs %>" data-done="Ready">--:--</span></div>
+            </div>
+        <% } %>
+
+        <div id="gifts" hidden>
+            <a class="button" data-action="sendGift">Send a gift</a>
+            <a class="button gold" data-action="sendHealth">Send health</a>
+        </div>
+
+        <h2>Items</h2>
+        <div class="items">
+            <% items.forEach(item => { %>
+                <div class="item">
+                    <!-- Put your picture here, e.g. <img src="/items/NAME.png" alt=""> -->
+                    <div class="item-image" id="<%= item.type %>-image">
+                        <img src="/pics/<%= item.name || "Empty" %>.jpg" alt="">
+                    </div>
+                    <h3><%= item.label %></h3>
+                    <p><%= item.name || "Empty" %></p>
+                    <% if (item.amount) { %><p>+<%= item.amount %></p><% } %>
+                </div>
+            <% }) %>
+        </div>
+
+        <% const logItem = (l) => `<li class="${l.death ? "death" : ""}">${l.html} <small>(${l.ago} ago)</small></li>`; %>
+
+        <h2>Latest events</h2>
+        <% if (recentLogs.length) { %>
+            <ul class="logs recent"><%- recentLogs.map(logItem).join("") %></ul>
+        <% } else { %>
+            <p>Nothing has happened yet.</p>
+        <% } %>
+
+        <% if (summary) { %>
+            <h2>Summary</h2>
+            <div class="summary"><%- summary %></div>
+        <% } %>
+
+        <% if (olderLogs.length) { %>
+            <h2>Earlier events</h2>
+            <ul class="logs"><%- olderLogs.map(logItem).join("") %></ul>
+        <% } %>
+
+        <nav><a class="button gold" href="/">Home</a></nav>
+    </main>
 
     <script>
-        if(<%- nextRefresh %> !== null){
-            setTimeout(() => {
-                window.location.reload();
-            }, <%- nextRefresh %>);
+        const myName = <%- JSON.stringify(me.name).replace(/</g, "\\u003c") %>;
+
+        if (<%= canSendGift %> && localStorage.getItem("myName") === myName) {
+            const gifts = document.querySelector("#gifts");
+            gifts.hidden = false;
+            gifts.querySelectorAll("a").forEach(a => {
+                a.href = `/${a.dataset.action}/${encodeURIComponent(myName.replaceAll(" ", "-"))}`;
+            });
+        }
+
+        const loadedAt = Date.now();
+        const pad = (n) => String(n).padStart(2, "0");
+        function tick() {
+            document.querySelectorAll(".timer").forEach(el => {
+                const s = Math.max(0, Math.ceil((loadedAt + Number(el.dataset.ms) - Date.now()) / 1000));
+                const h = Math.floor(s / 3600);
+                el.textContent = s === 0 ? el.dataset.done
+                    : (h ? h + ":" : "") + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60);
+            });
+        }
+        tick();
+        setInterval(tick, 250);
+
+        const nextRefresh = <%= nextRefresh === null ? "null" : nextRefresh %>;
+        if (nextRefresh !== null) {
+            setTimeout(() => location.reload(), nextRefresh);
         }
     </script>
 </body>

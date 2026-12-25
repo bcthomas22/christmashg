@@ -1,0 +1,23 @@
+/* Loaded after launchRoom.css and tribute.css */
+.board {
+    overflow-x: auto;
+    margin-top: 16px;
+    border-radius: 12px;
+    border-top: 10px solid var(--berry);
+    background: var(--snow);
+    color: var(--night);
+}
+table { width: 100%; border-collapse: collapse; }
+th { color: var(--pine); }
+th, td { padding: 12px 8px; }
+tbody tr { border-top: 1px solid #c9d6df; }
+td:first-child, th:first-child { text-align: left; padding-left: 16px; }
+td a { color: var(--night); font-weight: 700; }
+.dot {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+    border-radius: 50%;
+    vertical-align: middle;
+}

@@ -3,20 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Launch Room</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Christmas Hunger Games Launch Room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700&display=swap">
+    <link rel="stylesheet" href="/launchRoom.css">
 </head>
 <body>
-    <h1>Hunger Games Launch Room</h1>
+    <div class="snow" aria-hidden="true"></div>
 
-    <h2>Current Tributes: <br><br><%- tributes %></h2>
-    <a href="/addTribute">Join as a tribute!</a> <br>
-    <div id="start"></div>
-    <hr>
+    <main>
+        <h1>The Christmas Hunger Games</h1>
+        <p class="host">Launch room, hosted by <strong><%= hostName || "nobody yet" %></strong></p>
+
+        <section class="countdown">
+            <% if (startingTime) { %>
+                <p id="clock" role="timer">--:--</p>
+                <p>The sleigh leaves at <%= startingTime %></p>
+            <% } else { %>
+                <p>The game will start at an undecided time.</p>
+            <% } %>
+        </section>
+
+        <h2>Current tributes (<%= tributes.length %>)</h2>
+        <% if (tributes.length) { %>
+            <ul class="garland">
+                <% tributes.forEach(t => { %>
+                    <li>
+                        <span class="bauble" style="--color: <%= t.color %>"></span>
+                        <span class="tag"><%= t.name %></span>
+                    </li>
+                <% }) %>
+            </ul>
+        <% } else { %>
+            <p>The tree is bare. Be the first to join.</p>
+        <% } %>
+
+        <nav>
+            <a class="button" href="/addTribute">Join as a tribute</a>
+            <a class="button gold" id="start" href="/initGame" hidden>Start game</a>
+        </nav>
+    </main>
 
     <script>
-        if("<%- tributes %>" !== ""){
-            document.querySelector("#start").innerHTML = `<a href="/begin">Start Game</a>`
+        const canStart = <%= canStart %>;
+        const hostName = <%- JSON.stringify(hostName).replace(/</g, "\\u003c") %>;
+        const startsInMs = <%= startsInMs === null ? "null" : startsInMs %>;
+
+        if (canStart && localStorage.getItem("myName") === hostName) {
+            document.querySelector("#start").hidden = false;
+        }
+
+        if (startsInMs !== null) {
+            const end = Date.now() + startsInMs;
+            const clock = document.querySelector("#clock");
+            const pad = (n) => String(n).padStart(2, "0");
+            const tick = () => {
+                const s = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+                const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24;
+                clock.textContent = (d ? d + "d " : "") + (d || h ? pad(h) + ":" : "")
+                    + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60);
+                // reload once the time is up; the server then redirects to the arena
+                if (s === 0) setTimeout(() => location.reload(), 1000);
+                else setTimeout(tick, 250);
+            };
+            tick();
         }
     </script>
 </body>

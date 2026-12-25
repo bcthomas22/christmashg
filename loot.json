@@ -1,0 +1,504 @@
+{
+    "lootPool" : [
+
+
+    {
+        "name" : "Candy Cane Sword",
+        "logName" : "a Candy Cane Sword",
+        "attack" : 15
+    },
+    {
+        "name" : "Hot-Cocoa Bombs",
+        "logName" : "some Hot-Cocoa Bombs",
+        "attack" : 12
+    },
+    {
+        "name" : "Icicle Bow",
+        "logName" : "an Icicle Bow",
+        "attack" : 13
+    },
+    {
+        "name" : "Snowball Canon",
+        "logName" : "a Snowball Canon",
+        "attack" : 10
+    },
+    {
+        "name" : "Marshmallow Slingshot",
+        "logName" : "a Marshmallow Slingshot",
+        "attack" : 9
+    },
+    {
+        "name" : "Sugar Cookie Shotgun",
+        "logName" : "a Sugar Cookie Shotgun",
+        "attack" : 16
+    },
+    {
+        "name" : "Gingerbread Grenades",
+        "logName" : "some Gingerbread Grenades",
+        "attack" : 11
+    },
+    {
+        "name" : "Peppermint Pistol",
+        "logName" : "a Peppermint Pistol",
+        "attack" : 15
+    },
+    {
+        "name" : "Minty Machete",
+        "logName" : "a Minty Machete",
+        "attack" : 14
+    },
+    {
+        "name" : "Snowflake Scythe",
+        "logName" : "a Snowflake Scythe",
+        "attack" : 13
+    },
+    {
+        "name" : "Gingerbread Shurikens",
+        "logName" : "some Gingerbread Shurikens",
+        "attack" : 12
+    },
+    {
+        "name" : "Whitetail Whip",
+        "logName" : "a Whitetail Whip",
+        "attack" : 14
+    },
+    {
+        "name" : "Snow Globe Flall",
+        "logName" : "a Snow Globe Flall",
+        "attack" : 18
+    },
+    {
+        "name" : "Cookie Club",
+        "logName" : "a Cookie Club",
+        "attack" : 8
+    },
+    {
+        "name" : "Gumdrop Blowdart",
+        "logName" : "a Gumdrop Blow Dart",
+        "attack" : 7
+    },
+    {
+        "name" : "Snowflake Shurikens",
+        "logName" : "some Snowflake Shurikens",
+        "attack" : 16
+    },
+    {
+        "name" : "Icicle Sword",
+        "logName" : "an Icicle Sword",
+        "attack" : 16
+    },
+    {
+        "name" : "Cookie Crossbow",
+        "logName" : "a Cookie Crossbow",
+        "attack" : 10
+    },
+    {
+        "name" : "Frosty the Sniper",
+        "logName" : "Frosty the Sniper",
+        "attack" : 19
+    },
+    {
+        "name" : "Fudge Axe",
+        "logName" : "a Fudge Axe",
+        "attack" : 11
+    },
+    {
+        "name" : "Naughty Nunchucks",
+        "logName" : "some Naughty Nunchucks",
+        "attack" : 15
+    },
+    {
+        "name" : "Marshmallow Blowdart",
+        "logName" : "a Marshmallow Blowdart",
+        "attack" : 9
+    },
+    {
+        "name" : "Christmas Light Whip",
+        "logName" : "a Christmas Light Whip",
+        "attack" : 12
+    },
+    {
+        "name" : "Gumdrop Flall",
+        "logName" : "a Gumdrop Flall",
+        "attack" : 10
+    },
+    {
+        "name" : "Peppermint Shurikens",
+        "logName" : "some Peppermint Shurikens",
+        "attack" : 14
+    },
+    {
+        "name" : "Exploding Marshmallows",
+        "logName" : "some Exploding Marshmallows",
+        "attack" : 15
+    },
+    {
+        "name" : "Snowball Bombs",
+        "logName" : "some Snowball Bombs",
+        "attack" : 13
+    },
+    {
+        "name" : "Santa's Flamethrower",
+        "logName" : "Santa's Flamethrower",
+        "attack" : 20
+    },
+    {
+        "name" : "Exploding Gumdrops",
+        "logName" : "some Exploding Gumdrops",
+        "attack" : 13
+    },
+    {
+        "name" : "Whimsical Whip",
+        "logName" : "a Whimsical Whip",
+        "attack" : 12
+    },
+    {
+        "name" : "Marshmallow Throwing Axes",
+        "logName" : "some Marshmallow Throwing Axes",
+        "attack" : 9
+    },
+    {
+        "name" : "Gumdrop Glock",
+        "logName" : "a Gumdrop Glock",
+        "attack" : 16
+    },
+    {
+        "name" : "Sprinkle Machine Gun",
+        "logName" : "a Sprinkle Machine Gun",
+        "attack" : 18
+    },
+
+
+
+    {
+        "name" : "Sugar Cookie Shield",
+        "logName" : "a Sugar Cookie Shield",
+        "defense" : 10
+    },
+    {
+        "name" : "Chocolate Chunk Chestplate",
+        "logName" : "a Chocolate Chunk Chestplate",
+        "defense" : 12
+    },
+    {
+        "name" : "Gingerbread Shield",
+        "logName" : "a Gingerbread Shield",
+        "defense" : 11
+    },
+    {
+        "name" : "Marshmallow Helmet",
+        "logName" : "a Marshmallow Helmet",
+        "defense" : 8
+    },
+    {
+        "name" : "Christmas Tree Ghillie Suit",
+        "logName" : "a Christmas Tree Ghillie Suit",
+        "defense" : 9
+    },
+    {
+        "name" : "Snow Globe Helmet",
+        "logName" : "a Snow Globe Helmet",
+        "defense" : 13
+    },
+    {
+        "name" : "Santa's Coat",
+        "logName" : "Santa's Coat",
+        "defense" : 20
+    },
+    {
+        "name" : "Ice Cube Chestplate",
+        "logName" : "an Ice Cube Chestplate",
+        "defense" : 18
+    },
+    {
+        "name" : "Shining Star Helmet",
+        "logName" : "a Shining Star Helmet",
+        "defense" : 16
+    },
+    {
+        "name" : "Snowflake Shield",
+        "logName" : "a Snowflake Shield",
+        "defense" : 15
+    },
+    {
+        "name" : "Snowman Costume",
+        "logName" : "a Snowman Costume",
+        "defense" : 7
+    },
+    {
+        "name" : "Gumdrop Helmet",
+        "logName" : "a Gumdrop Helmet",
+        "defense" : 8
+    },
+    {
+        "name" : "Fudge Brick Shield",
+        "logName" : "a Fudge Brick Shield",
+        "defense" : 9
+    },
+    {
+        "name" : "Polar Bear Fur Coat",
+        "logName" : "a Polar Bear Fur Coat",
+        "defense" : 9
+    },
+    {
+        "name" : "Snow Globe Shield",
+        "logName" : "a Snow Globe Shield",
+        "defense" : 10
+    },
+    {
+        "name" : "Peppermint Chestplate",
+        "logName" : "a Peppermint Chestplate",
+        "defense" : 16
+    },
+    {
+        "name" : "Chocolate Chip Helmet",
+        "logName" : "a Chocolate Chip Helmet",
+        "defense" : 9
+    },
+    {
+        "name" : "Reindeer Fur Coat",
+        "logName" : "a Reindeer Fur Coat",
+        "defense" : 11
+    },
+    {
+        "name" : "Peppermint Swirl Shield",
+        "logName" : "a Peppermint Swirl Shield",
+        "defense" : 15
+    },
+    
+    
+    
+    
+    {
+        "name" : "Santa's Sleigh",
+        "logName" : "Santa's Sleigh",
+        "mobility" : 40
+    },
+    {
+        "name" : "Old Santa's Mobility Scooter",
+        "logName" : "Old Santa's Mobility Scooter",
+        "mobility" : 5
+    },
+    {
+        "name" : "Plastic Sled",
+        "logName" : "a Plastic Sled",
+        "mobility" : 10
+    },
+    {
+        "name" : "Metal Sled",
+        "logName" : "a Metal Sled",
+        "mobility" : 15
+    },
+    {
+        "name" : "Rudolph",
+        "logName" : "Rudolph",
+        "mobility" : 30
+    },
+    {
+        "name" : "Reindeer",
+        "logName" : "a Reindeer",
+        "mobility" : 25
+    },
+    {
+        "name" : "Penguin",
+        "logName" : "a Penguin",
+        "mobility" : 20
+    },
+    {
+        "name" : "Skis",
+        "logName" : "some Skis",
+        "mobility" : 18
+    },
+    {
+        "name" : "Snowboard",
+        "logName" : "a Snowboard",
+        "mobility" : 17
+    },
+    {
+        "name" : "Thick Mama Walrus",
+        "logName" : "a Thick Mama Walrus",
+        "mobility" : 19
+    },
+    {
+        "name" : "Thick Baby Walrus",
+        "logName" : "a Thick Baby Walrus",
+        "mobility" : 11
+    },
+    {
+        "name" : "Sugar Cookie Sled",
+        "logName" : "a Sugar Cookie Sled",
+        "mobility" : 9
+    },
+    {
+        "name" : "Ice Skates",
+        "logName" : "some Ice Skates",
+        "mobility" : 16
+    }
+
+    
+], "basics" : [
+    {
+        "logName" : "a snowball"
+    },
+    {
+        "logName" : "some snowballs"
+    },
+    {
+        "logName" : "a rock"
+    },
+    {
+        "logName" : "an icicle"
+    },
+    {
+        "logName" : "a marshmallow"
+    },
+    {
+        "logName" : "a bag of marshmallows"
+    },
+    {
+        "logName" : "a fist-full of marshmallows"
+    },
+    {
+        "logName" : "some peppermints"
+    },
+    {
+        "logName" : "an ice cube"
+    },
+    {
+        "logName" : "a chunk of ice"
+    },
+    {
+        "logName" : "a poisonous mistletoe"
+    },
+    {
+        "logName" : "an icy branch"
+    },
+    {
+        "logName" : "some chocolate chips"
+    },
+    {
+        "logName" : "a gingerbread man"
+    },
+    {
+        "logName" : "a family of 5 gingerbread men"
+    },
+    {
+        "logName" : "a fist-full of sprinkles"
+    },
+    {
+        "logName" : "a sack of coal"
+    },
+    {
+        "logName" : "a peice of coal"
+    },
+    {
+        "logName" : "a snowman carrot"
+    },
+    {
+        "logName" : "some Christmas lights"
+    },
+    {
+        "logName" : "some gumdrops"
+    },
+    {
+        "logName" : "a fist-full of gumdrops"
+    },
+    {
+        "logName" : "a bottle of whipped cream"
+    },
+    {
+        "logName" : "a Little Debbie Christmas tree brownie"
+    },
+    {
+        "logName" : "a Black Santa Napkin"
+    },
+    {
+        "logName" : "a Little Debbie Christmas tree cake"
+    },
+    {
+        "logName" : "a metal cookie pan"
+    },{
+        "logName" : "a christmas tree star"
+    },{
+        "logName" : "39.5 foot pole"
+    }
+], "health" : [
+    {
+        "logName" : "christmas cookies"
+    },
+    {
+        "logName" : "mugs of hot chocolate"
+    },
+    {
+        "logName" : "gumdrops"
+    },
+    {
+        "logName" : "slices of peppermint bark"
+    },
+    {
+        "logName" : "sugar cookies"
+    },
+    {
+        "logName" : "chocolate coins"
+    },
+    {
+        "logName" : "warm gingerbread men"
+    },
+    {
+        "logName" : "warm dinner rolls"
+    },
+    {
+        "logName" : "bowls of stew"
+    },
+    {
+        "logName" : "slices of pumpkin pie"
+    },
+    {
+        "logName" : "snickerdoodle cookies"
+    },
+    {
+        "logName" : "chocolate-covered pretzels"
+    },
+    {
+        "logName" : "plates of milk and cookies"
+    },
+    {
+        "logName" : "scoops of sprinkles"
+    },
+    {
+        "logName" : "slices of glazed ham"
+    },
+    {
+        "logName" : "Little Debbie Christmas Tree brownies"
+    },
+    {
+        "logName" : "Little Debbie Christmas Tree cakes"
+    },{
+        "logName" : "sleeves of Oreo's"
+    },{
+        "logName" : "Home Alone Mcdonalds Meals"
+    },{
+        "logName" : "Home Alone Mcdonalds Meals"
+    }
+], "animal" : [
+    {
+        "logName" : "polar bear"
+    },{
+        "logName" : "reindeer"
+    },{
+        "logName" : "penguin"
+    },{
+        "logName" : "walrus"
+    },{
+        "logName" : "thick walrus"
+    },{
+        "logName" : "arctic fox"
+    },{
+        "logName": "white rabbit"
+    },{
+        "logName": "moose"
+    },{
+        "logName": "caribu"
+    }
+]
+}

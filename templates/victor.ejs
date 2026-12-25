@@ -4,16 +4,62 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Victor</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700&display=swap">
+    <link rel="stylesheet" href="/launchRoom.css">
+    <link rel="stylesheet" href="/victor.css">
 </head>
 <body>
-    <h1>Victor: <%= victor %>!</h1>
+    <div class="snow" aria-hidden="true"></div>
+    <div id="confetti" aria-hidden="true"></div>
 
-    <br>
+    <main>
+        <% if (victor) { %>
+            <section class="champion">
+                <div class="star" aria-hidden="true"></div>
+                <p class="title">Victor of the Christmas Hunger Games</p>
+                <h1><%= victor.name %></h1>
+                <span class="bauble" style="--color: <%= victor.color %>"></span>
+                <dl>
+                    <div><dt>Aura</dt><dd><%= victor.aura %></dd></div>
+                    <div><dt>Health</dt><dd><%= victor.health %></dd></div>
+                    <div><dt>Kills</dt><dd><%= victor.kills %></dd></div>
+                </dl>
+                <a class="button gold" href="<%= victor.link %>">Relive the victory</a>
+            </section>
+        <% } else { %>
+            <h1>No tribute survived</h1>
+        <% } %>
 
-    <%- links %>
+        <% if (others.length) { %>
+            <h2>Fallen tributes</h2>
+            <% const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"); %>
+            <ul class="fallen">
+                <% others.forEach(t => { %>
+                    <li>
+                        <a href="<%= t.link %>">
+                            <span class="dot" style="background: <%= t.color %>"></span>
+                            <strong><%= t.name %></strong>
+                            <% if (t.placement) { %><span><%= ordinal(t.placement) %> place</span><% } %>
+                            <span>Kills: <%= t.kills %></span>
+                        </a>
+                    </li>
+                <% }) %>
+            </ul>
+        <% } %>
 
-    <hr>
-    <a href="/reset">Play Again</a>
+        <nav><a class="button" href="/reset">Play again</a></nav>
+    </main>
+
+    <script>
+        const colors = ["#f0c35a", "#b3203a", "#f4f8fb", "#3fa37a"];
+        for (let i = 0; i < 80; i++) {
+            const piece = document.createElement("i");
+            piece.style.left = Math.random() * 100 + "%";
+            piece.style.background = colors[i % colors.length];
+            piece.style.animationDelay = -Math.random() * 8 + "s";
+            piece.style.animationDuration = 5 + Math.random() * 5 + "s";
+            document.querySelector("#confetti").append(piece);
+        }
+    </script>
 </body>
 </html>

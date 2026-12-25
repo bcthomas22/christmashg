@@ -4,31 +4,86 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hunger Games Arena</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700&display=swap">
+    <link rel="stylesheet" href="/launchRoom.css">
+    <link rel="stylesheet" href="/tribute.css">
+    <link rel="stylesheet" href="/arena.css">
 </head>
 <body>
-    <h1>Hunger games arena</h1>
+    <div class="snow" aria-hidden="true"></div>
 
-    <%- tributes %>
+    <main>
+        <h1>Christmas Hunger Games Arena</h1>
+        <p><%= alive.length %> of <%= total %> tributes remain</p>
 
-    <%- logs %> 
+        <% if (nextMoveMs !== null) { %>
+            <div class="timers">
+                <div>Next move <span class="timer" role="timer">--:--</span></div>
+            </div>
+        <% } %>
 
-    <hr>
-    <a href="/">HOME</a>
-    <button onclick="goToMyTribute()">View your tribute</a>
+        <nav>
+            <a class="button" id="mine" href="#" hidden>View your tribute</a>
+            <% if (gameOver) { %><a class="button gold" href="/victor">See the victor</a><% } %>
+        </nav>
+
+        <h2>Standings</h2>
+        <div class="board">
+            <table>
+                <thead><tr><th>Name</th><th>Aura</th><th>Health</th><th>Kills</th></tr></thead>
+                <tbody>
+                    <% alive.forEach(t => { %>
+                        <tr>
+                            <td>
+                                <span class="dot" style="background: <%= t.color %>"></span>
+                                <a href="/tribute/<%= encodeURIComponent(t.name.replaceAll(" ", "-")) %>"><%= t.name %></a>
+                            </td>
+                            <td><%= t.aura %></td>
+                            <td><%= t.health %></td>
+                            <td><%= t.kills %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+
+        <% const logItem = (l) => `<li class="${l.death ? "death" : ""}">${l.html} <small>(${l.ago} ago)</small></li>`; %>
+
+        <h2>Latest events</h2>
+        <% if (recentLogs.length) { %>
+            <ul class="logs recent"><%- recentLogs.map(logItem).join("") %></ul>
+        <% } else { %>
+            <p>Nothing has happened yet.</p>
+        <% } %>
+
+        <% if (olderLogs.length) { %>
+            <h2>Earlier events</h2>
+            <ul class="logs"><%- olderLogs.map(logItem).join("") %></ul>
+        <% } %>
+
+        <nav><a class="button gold" href="/">Home</a></nav>
+    </main>
 
     <script>
-        if(<%- nextRefresh %> !== null){
-            setTimeout(() => {
-                window.location.reload();
-            }, <%- nextRefresh %>);
+        const myName = localStorage.getItem("myName");
+        if (myName) {
+            const mine = document.querySelector("#mine");
+            mine.href = "/tribute/" + encodeURIComponent(myName.replaceAll(" ", "-"));
+            mine.hidden = false;
         }
 
-        function goToMyTribute() {
-            const name = localStorage.getItem("myName");
-            if(!name) return;
-
-            window.location.href = `/tribute/${name.replaceAll(" ", "-")}`;
+        const nextMoveMs = <%= nextMoveMs === null ? "null" : nextMoveMs %>;
+        if (nextMoveMs !== null) {
+            const end = Date.now() + nextMoveMs;
+            const timer = document.querySelector(".timer");
+            const pad = (n) => String(n).padStart(2, "0");
+            const tick = () => {
+                const s = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+                timer.textContent = s === 0 ? "Any second" : pad(Math.floor(s / 60)) + ":" + pad(s % 60);
+            };
+            tick();
+            setInterval(tick, 250);
+            setTimeout(() => location.reload(), Math.max(1000, nextMoveMs));
         }
     </script>
 </body>

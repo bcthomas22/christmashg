@@ -1,51 +1,255 @@
-[
+{
+    "actions" : [
     {
-        "desc": "[user] fell out of a tree", 
+        "desc": "[user] got [adverb]hit by the Polar Express", 
+        "healthAff": -35,
+        "defense": true
+    },{
+        "desc": "A polar bear wanted to snuggle with [user] and [adverb]dragged them into the icy cold water", 
         "healthAff": -25,
-        "auraAff": -5
+        "defense": true
     },{
-        "desc": "[user] ate a poisonous fruit from a bush", 
-        "healthAff": -25
+        "desc": "Santa accedently ran [user] over with his sleigh, whoops!", 
+        "healthAff": -25,
+        "defense": true
     },{
-        "desc": "[user] was harmed due to starvation", 
+        "desc": "[user] got run over by a reindeer", 
+        "healthAff": -25,
+        "defense": true
+    },{
+        "desc": "[user] got [adverb]bit by a rabid [animal]", 
+        "healthAff": -20,
+        "defense": true
+    },{
+        "desc": "[user] [adverb]ate 54 [health] and frew up", 
+        "healthAff": -20,
+        "auraAff": -10
+    },{
+        "desc": "[user] ate some laced [health]", 
         "healthAff": -20
     },{
-        "desc": "[user] was attacked by a bear", 
-        "healthAff": -30
+        "desc": "[user] got frostbite while hiding in the snow for too long", 
+        "healthAff": -15
+    },{
+        "desc": "[user] found an aggressive [animal], and the [animal] [adverb]slapped [user] silly", 
+        "healthAff": -15,
+        "auraAff": -10,
+        "defense": true
+    },{
+        "desc": "[user] was making snow angels, and a random [animal] walked up and took a massive steamy dump on [user]'s face", 
+        "healthAff": -5,
+        "auraAff": -15,
+        "defense": true
+    },{
+      "desc": "[user] was bonked on the head by a falling icicle",
+      "healthAff": -15,
+      "defense": true
+    },
+    {
+      "desc": "[user] swallowed a candy cane sideways",
+      "healthAff": -10
+    },
+    {
+      "desc": "[user] walked up some stairs in a shelter but took a swinging paint can to the face",
+      "healthAff": -20,
+      "defense": true
+    },
+    {
+      "desc": "[user] tried to pet a wild [animal] and got [adverb]chomped",
+      "healthAff": -20,
+      "defense": true
+    },
+    {
+      "desc": "[user] crashed [mobility] straight into their stash of [health]",
+      "healthAff": -25,
+      "mobility": true,
+      "defense": true
+    },{
+      "desc": "[user] [adverb]fell into a snow hole",
+      "healthAff": -15,
+      "defense": true
+    },
+    {
+      "desc": "[user] was [adverb]bitten by a [animal]",
+      "healthAff": -20,
+      "defense": true
+    },
+    {
+      "desc": "[user] caught a cold",
+      "healthAff": -10
+    },
+    {
+      "desc": "[user] cut their hand on some sharp ice",
+      "healthAff": -10,
+      "defense": true
+    },
+    {
+      "desc": "[user] ate some spoiled [health]",
+      "healthAff": -15
     },
 
 
 
     {
-        "desc": "[user] tripped on a stick", 
+        "desc": "[user] tripped on an icy tree branch", 
         "auraAff": -15,
-        "healthAff": -5
+        "healthAff": -5,
+        "defense": true
     },{
-        "desc": "[user] spilled their only source of water on their pants", 
-        "auraAff": -12
+        "desc": "[user] tripped in the snow and rolled down a hill making a giant snowball and hit a christmas tree", 
+        "auraAff": -15,
+        "healthAff": -5,
+        "defense": true
     },{
-        "desc": "[user] tried to attack [other] with [weapon], but missed",
+        "desc": "[user] tried to attack [other] with [attack], but completely missed",
         "othAuraAff": 5,
         "auraAff": -18
     },{
         "desc": "[user] lost aura for hiding too long", 
         "auraAff": -15
+    },{
+        "desc": "[user] tried to dip a cookie in milk, but the cookie crumbled and fell in the milk", 
+        "auraAff": -20
+    },{
+        "desc": "[user] stomped in a steamy [animal] dump", 
+        "auraAff": -15
+    },{
+        "desc": "[user] slipped on a sheet of ice", 
+        "auraAff": -15,
+        "healthAff": -5,
+        "defense": true
+    },{
+        "desc": "[user] fell off of [mobility]", 
+        "auraAff": -20,
+        "mobility": true
+    },{
+        "desc": "[user] lost a mogging battle against a [animal]", 
+        "auraAff": -25
+    },{
+        "desc": "Santa put [user] on the naughty list because [user] be straight stink stank stunkin", 
+        "auraAff": -15
+    },{
+        "desc": "[user] licked an icy tree and got their tounge stuck like a fool", 
+        "auraAff": -20
+    },{
+        "desc": "[user] tried to get shifty with it while a [animal] laughed at them", 
+        "auraAff": -15
+    },{
+        "desc": "[user] was riding [mobility] but [adverb]crashed into a [animal]",
+        "auraAff": -15,
+        "healthAff": -10,
+        "mobility": true
+    },{
+        "desc": "[user]'s heart shrank 3 sizes too small because they got no presents", 
+        "auraAff": -25
+    },{
+        "desc": "[user] [adverb]farted on a mall Santa's lap", 
+        "auraAff": -15
+    },{
+        "desc": "[user] was so scared that a brown tear ran down their leg", 
+        "auraAff": -15
+    },{
+      "desc": "[user] sang \"I'm in a store and I'm singing\" in a store" ,
+      "auraAff": -15
+    },
+    {
+      "desc": "[user] waved back at [other] who was actually waving at a wild [animal]",
+      "auraAff": -15
+    },
+    {
+      "desc": "[user] [adverb]opened a present and it was just a bunch of stupid underwear",
+      "auraAff": -20
+    },{
+      "desc": "[user] tripped on nothing",
+      "auraAff": -10
+    },
+    {
+      "desc": "[user] got lost while hunting for a [animal]",
+      "auraAff": -10
+    },
+    {
+      "desc": "[user] dropped their [health] in the snow",
+      "auraAff": -10
+    },
+    {
+      "desc": "[user] was startled by a giant [animal]",
+      "auraAff": -15
+    },
+    {
+      "desc": "[user] failed to start a fire",
+      "auraAff": -15
     },
 
 
 
     {
-        "desc": "[user] ran away and found a cozy spot in the woods to sleep and recover", 
+        "desc": "[user] ran away and found a cozy spot in the pines to sleep and recover", 
         "healthAff": 25
     },{
-        "desc": "[user] ate some fruit off a tree to heal", 
+        "desc": "[user] ate some [health] to heal", 
         "healthAff": 20
     },{
-        "desc": "[user] found a first aid kit and used it to restore some wounds", 
+        "desc": "[user] stuck their wound in the snow to make it feel better", 
+        "healthAff": 15
+    },{
+        "desc": "Frosty the Snowman gave [user] his healthy veggie nose for [user] to heal up", 
+        "healthAff": 25
+    },{
+        "desc": "A baby penguin waddled up and fed [user] a tasty fish to regenerate", 
+        "healthAff": 25
+    },{
+        "desc": "[user] found a snuggly igloo to recharge, making some [health]", 
+        "healthAff": 25
+    },{
+        "desc": "[user] found a gingerbread house to rest and heal, making some [health]", 
+        "healthAff": 25
+    },{
+        "desc": "Santa healed [user] with some christmas magic", 
         "healthAff": 30
     },{
-        "desc": "[user] found a pond to clean their wounds, drink up, and heal", 
-        "healthAff": 25
+        "desc": "[user] found a hot chocolate river to take some sips from", 
+        "healthAff": 20
+    },{
+        "desc": "[user] [adverb]killed a [animal] with [attack] and cooked and ate it to heal", 
+        "healthAff": 20
+    },{
+        "desc": "[user] ate 7 [health] and their stomach grew 3 sizes too big", 
+        "healthAff": 20
+    },{
+      "desc": "[user] sipped some warm soup by the fire",
+      "healthAff": 15
+    },
+    {
+      "desc": "[user] took a long winter's nap under a pile of wrapping paper",
+      "healthAff": 20
+    },
+    {
+      "desc": "[user] ate spaghetti covered in syrup, some [health] and a 2 liter of Coke, unleashing a legendary burp",
+      "healthAff": 25,
+      "auraAff": 5
+    },
+    {
+      "desc": "[user] [adverb]raided the cookies and [health] left out for Santa",
+      "healthAff": 25
+    },
+    {
+      "desc": "Cindy Lou Who found [user] and patched them up with ribbon and kindness",
+      "healthAff": 30
+    },{
+      "desc": "[user] took nice winter nap",
+      "healthAff": 15
+    },
+    {
+      "desc": "[user] drank some ice cold water",
+      "healthAff": 10
+    },
+    {
+      "desc": "[user] [adverb]ate some [health]",
+      "healthAff": 15
+    },
+    {
+      "desc": "[user] warmed up by a fire for a lil bit",
+      "healthAff": 15
     },
 
 
@@ -54,85 +258,611 @@
         "desc": "[user] gained aura literally just by being [user]",
         "auraAff": 20
     },{
-        "desc": "[user] did a trick shot with [weapon] and hit [other]",
+        "desc": "[user] did a trick shot with [attack] and hit [other]",
         "auraAff": 30,
-        "othHealthAff": -15
+        "othHealthAff": -20,
+        "attack": true,
+        "defense": true
     },{
-        "desc": "[user] narrowly escaped a falling tree",
+        "desc": "[user] narrowly escaped a falling chrsitmas tree",
+        "auraAff": 20
+    },{
+        "desc": "[user] climbed to the top of Mt. Chocolate Chunk",
         "auraAff": 25
     },{
-        "desc": "[user] jumped over a large ravine to escape a bear",
-        "auraAff": 25
+        "desc": "[user] defended an attack from a rabid [animal] with [defense]",
+        "auraAff": 25,
+        "defense": true
+    },{
+        "desc": "[user] fed a [animal] by hand",
+        "auraAff": 15
+    },{
+        "desc": "[user] did a trick on [mobility]",
+        "auraAff": 25,
+        "mobility" : true
+    },{
+        "desc": "[user] won a mogging battle against a [animal]",
+        "auraAff": 20
+    },{
+        "desc": "[user] be hittin a jolly jig",
+        "auraAff": 15
+    },{
+        "desc": "[user] tamed a pack of wolves, and became the alpha",
+        "auraAff": 30
+    },{
+        "desc": "[user] stood there with [attack], [defense], and [mobility] like a gigachad",
+        "auraAff": 30,
+        "mobility": true
+    },{
+      "desc": "[user] built a flawless snowman on the first try",
+      "auraAff": 15
+    },
+    {
+      "desc": "[user] caught a snowflake on their tongue without even looking",
+      "auraAff": 10
+    },
+    {
+      "desc": "Rudolph gave [user] a respectful nod",
+      "auraAff": 25
+    },
+    {
+      "desc": "[user] did a backflip off [mobility] and landed",
+      "auraAff": 30,
+      "mobility": true
+    },{
+      "desc": "[user] built a sturdy gingerbread shelter",
+      "auraAff": 15
+    },
+    {
+      "desc": "[user] started a fire on the first try",
+      "auraAff": 15
+    },
+    {
+      "desc": "[user] climbed a pretty tall christmas tree",
+      "auraAff": 15
+    },
+    {
+      "desc": "[user] scared off a wild [animal] with [attack]",
+      "auraAff": 15
+    },{
+      "desc": "[user] walked through a nasty blizzard with steeze",
+      "auraAff": 20
     },
 
 
 
     {
-        "desc": "[user] attacked [other] with [weapon]", 
-        "othHealthAff": -25
+        "desc": "[user] [adverb]attacked [other] with [attack]", 
+        "othHealthAff": -25,
+        "attack": true,
+        "defense": true
     },{
-        "desc": "[user] brutally attacked [other] with [weapon]", 
-        "othHealthAff": -30
+        "desc": "[user] [adverb]wounded [other] with [attack]", 
+        "othHealthAff": -30,
+        "attack": true,
+        "defense": true
     },{
-        "desc": "[user] wounded [other] with [weapon] in style", 
+        "desc": "[user] [adverb]attacked [other] with [attack] in style", 
         "auraAff": 5,
-        "othHealthAff": -20
+        "othHealthAff": -20,
+        "attack": true,
+        "defense": true
     },{
-        "desc": "[user] set up a trap and caught [other] with it", 
+        "desc": "[user] [adverb]attacked [other] with [attack] with ease", 
+        "auraAff": 7,
+        "othHealthAff": -20,
+        "attack": true,
+        "defense": true
+    },{
+        "desc": "[user] set up an icicle trap and caught [other] with it by luring them with some [health]", 
+        "othHealthAff": -25,
+        "defense": true
+    },{
+        "desc": "[user] gave [other] some poisonous [health]. [other] ate them without knowing", 
         "othHealthAff": -25
+    },{
+        "desc": "[other] walked up to [user] and wished them a Merry Christmas, only for [user] to [adverb]harm [other] with [attack]", 
+        "othHealthAff": -25,
+        "defense": true,
+        "attack": true
+    },{
+        "desc": "[user] snuck up on [other] while they were making snow angels and [adverb]attacked them with [attack]", 
+        "othHealthAff": -25,
+        "attack": true,
+        "defense": true
+    },{
+        "desc": "[other] was peacefully making a gingerbread shelter until [user] [adverb]attacked them with [attack]", 
+        "othHealthAff": -25,
+        "attack": true,
+        "defense": true
+    },{
+        "desc": "[other] tried to run from [user] by climbing up a Christmas tree, but [user] [adverb]knocked it down with [attack]", 
+        "othHealthAff": -20,
+        "defense": true
+    },{
+        "desc": "[user] misused [attack] while fighting [other] and hit both themself and [other]", 
+        "othHealthAff": -20,
+        "healthAff": -20,
+        "attack": true,
+        "defense": true
+    },{
+        "desc": "[user] [adverb]ran [other] over with [mobility]", 
+        "othHealthAff": -20,
+        "defense": true,
+        "mobility": true
+    },{
+        "desc": "[other] stumbled upon a stray present, but [user] [adverb]popped out of it and attacked [other] with [attack]", 
+        "othHealthAff": -20,
+        "attack": true,
+        "defense": true
+    },{
+      "desc": "[user] jumped out from behind a snowman and [adverb]struck [other] with [attack]",
+      "othHealthAff": -25,
+      "attack": true,
+      "defense": true
+    },
+    {
+      "desc": "[user] iced the floor, strung up some irons, and watched [other] go full Wet Bandit",
+      "othHealthAff": -20,
+      "defense": true
+    },
+    {
+      "desc": "[user] [adverb]hurt [other] with [attack] while riding [mobility]",
+      "othHealthAff": -25,
+      "attack": true,
+      "defense": true,
+      "mobility": true
+    },
+    {
+      "desc": "[user] lured [other] under the mistletoe, then [adverb]ambushed them with [attack]",
+      "othHealthAff": -25,
+      "attack": true,
+      "defense": true
+    },
+    {
+      "desc": "[user] [adverb]hit [other] with [attack]",
+      "othHealthAff": -20,
+      "attack": true,
+      "defense": true
+    },
+    {
+      "desc": "[user] [adverb]ambushed [other] with [attack]",
+      "othHealthAff": -30,
+      "attack": true,
+      "defense": true
+    },
+    {
+      "desc": "[user] [adverb]pushed [other] down an avalanche",
+      "othHealthAff": -15,
+      "defense": true
     },
 
 
 
     {
-        "desc": "[user] set up a distraction to get away from an attack from [other]", 
+        "desc": "[user] set up a distraction of some [health] to get away from a [adverb]attack from [other]", 
         "auraAff": 10,
         "othAuraAff": -20
     },{
-        "desc": "[user] pranked [other] by luring them into a bear burrow", 
-        "othHealthAff": -5,
+        "desc": "[user] called [other] a cotton headed ninny muggins",
         "othAuraAff": -25
     },{
-        "desc": "[user] threw a stick at [other] from a tree out of spite",
-        "othHealthAff": -5,
+        "desc": "[user] wished [other] a Sad Christmas",
         "othAuraAff": -25
     },{
-        "desc": "[user] distracted [other] with some leftover food and ran", 
-        "auraAff": 10,
+        "desc": "[user] watched from a distance as [other] robbed a toy store on Christmas Eve", 
         "othAuraAff": -30
+    },{
+        "desc": "[user] received a present from [other], but it was the same present as last year", 
+        "othAuraAff": -25
+    },{
+        "desc": "[user] [adverb]stole some [health] right out of [other]'s hand", 
+        "othAuraAff": -25
+    },{
+        "desc": "[user] [adverb]laughed at [other] just because they are [other]", 
+        "othAuraAff": -20
+    },{
+        "desc": "[user] gave [other] their heart, but the very next day, [other] gave it away", 
+        "othAuraAff": -25
+    },{
+      "desc": "[user] told [other] their sweater is ugly in the worst way",
+      "othAuraAff": -15
+    },
+    {
+      "desc": "[user] gave [other] a lump of coal as a fancy gift",
+      "othAuraAff": -20
+    },
+    {
+      "desc": "[user] said Merry Chrsitmas you filthy animal to [other]",
+      "othAuraAff": -20
+    },
+    {
+      "desc": "[user] spread a rumor that [other] still gets diapers for christmas",
+      "othAuraAff": -25
+    },
+    {
+      "desc": "[user] [adverb]insulted [other]",
+      "othAuraAff": -15
+    },
+    {
+      "desc": "[user] [adverb]laughed at [other]",
+      "othAuraAff": -15
+    },
+    {
+      "desc": "[user] [adverb]ignored [other]",
+      "othAuraAff": -10
+    },
+    {
+      "desc": "[user] [adverb]took [health] from [other]",
+      "othAuraAff": -20
+    },
+    {
+      "desc": "[user] saw [other] trip on a Black Santa Napkin",
+      "othAuraAff": -10
     },
 
 
 
+
+
+    
     {
-        "desc": "[user] stumbled upon [other] and decided to share some food", 
+        "desc": "[user] stumbled upon [other] and decided to share some [health]", 
         "othHealthAff": 15
     },{
         "desc": "[user] found [other] and applied some bandages to help them", 
         "othHealthAff": 15
     },{
-        "desc": "[user] left some of their food lying around and [other] ate all of it", 
+        "desc": "[user] left some [health] and [other] ate all of it", 
         "othHealthAff": 15
     },{
-        "desc": "[user] and [other] found a lake and some food to help eachother heal", 
+        "desc": "[user] and [other] found a hot cocoa lake to help each other heal and rest", 
         "healthAff": 15,
         "othHealthAff": 15
+    },{
+        "desc": "[user] covered [other]'s wounds with snow to help them recover",
+        "othHealthAff": 15
+    },{
+        "desc": "[user] brought [other] to their gingerbread shelter on [mobility] to heal",
+        "othHealthAff": 15,
+        "mobility": true
+    },{
+        "desc": "[user] made a fire to help themself and [other] warm up",
+        "othHealthAff": 15,
+        "healthAff": 15
+    },{
+        "desc": "[user] made some [health] with [other] to heal",
+        "othHealthAff": 15,
+        "healthAff": 15
+    },{
+        "desc": "[user] shared a warm fleece blanket with [other] to stay warm",
+        "othHealthAff": 15,
+        "healthAff": 15
+    },{
+        "desc": "[user] stood watch at the Christmas tree while [other] rested safely",
+        "othHealthAff": 15,
+        "auraAff": 10
+    },{
+      "desc": "[user] tossed [other] a bag of [health] from across the river",
+      "othHealthAff": 15
+    },
+    {
+      "desc": "[user] and [other] split some [health]",
+      "healthAff": 15,
+      "othHealthAff": 15
+    },
+    {
+      "desc": "[user] pulled [other] out of a snowdrift and carried them to safety on [mobility]",
+      "othHealthAff": 20,
+      "auraAff": 10,
+      "mobility": true
+    },
+    {
+      "desc": "[user] [adverb]fought off a wild [animal] with [attack] so [other] could patch their wounds",
+      "othHealthAff": 20,
+      "auraAff": 15
+    },{
+      "desc": "[user] gave [other] some [health]",
+      "othHealthAff": 15
+    },
+    {
+      "desc": "[user] bandaged [other]'s wounds",
+      "othHealthAff": 20
+    },
+    {
+      "desc": "[user] and [other] shared some [health]",
+      "healthAff": 15,
+      "othHealthAff": 15
+    },
+    {
+      "desc": "[user] and [other] rested by a fire",
+      "healthAff": 15,
+      "othHealthAff": 15
+    },
+    {
+      "desc": "[user] kept watch while [other] slept",
+      "othHealthAff": 15
     },
 
 
 
     {
-        "desc": "[user] tried to attack [other] with [weapon], but [other] genuinely tanked it like an absolute unit", 
+        "desc": "[user] [adverb]attacked [other] with [attack], but [other] genuinely tanked it like an absolute unit", 
         "othAuraAff": 25
     },{
-        "desc": "[user] and [other] narrowly escaped a bear", 
+        "desc": "[user] and [other] narrowly escaped an evil [animal] encounter", 
         "auraAff": 20,
         "othAuraAff": 20
     },{
         "desc": "[user] helped [other] by giving them some combat tips", 
         "othAuraAff": 15
     },{
-        "desc": "[user] tried to attack [other] with [weapon], but [other] managed to deflect it", 
-        "othAuraAff": 20
+        "desc": "[user] blocked a rabid [animal]'s attack on [other] with [defense]",
+        "othAuraAff": 15,
+        "auraAff": 20
+    },{
+        "desc": "[user] jumped in front of the Polar Express to save [other] from an incoming impact",
+        "othAuraAff": 20,
+        "auraAff": 15
+    },{
+        "desc": "[user] wished [other] a Merry Christmas, and gave [other] a small present",
+        "othAuraAff": 15
+    },{
+        "desc": "[user] spotted [other] standing there unfazed on top of a frozen lake during a blizzard",
+        "othAuraAff": 25
+    },{
+        "desc": "[user] and [other] called a truce to decorate a Christmas tree together",
+        "auraAff": 15,
+        "othAuraAff": 15
+    },{
+        "desc": "[user] listened from a distance as [other] sang a pitch perfect intro to All I Want For Christmas Is You just like Mariah Carey",
+        "othAuraAff": 25
+    },{
+      "desc": "[user] complimented [other]'s festive drip",
+      "othAuraAff": 15
+    },
+    {
+      "desc": "[user] and [other] teamed up to prank the Grinch and got away clean",
+      "auraAff": 20,
+      "othAuraAff": 20
+    },
+    {
+      "desc": "[user] watched [other] block a charging [animal] with [defense] without flinching",
+      "othAuraAff": 25,
+      "defense": true
+    },{
+      "desc": "[user] complimented [other]",
+      "othAuraAff": 15
+    },
+    {
+      "desc": "[user] thanked [other] for their help",
+      "othAuraAff": 10
+    },
+    {
+      "desc": "[user] and [other] made an alliance",
+      "auraAff": 15,
+      "othAuraAff": 15
+    },
+    {
+      "desc": "[user] saw [other] survive a fall without a scratch",
+      "othAuraAff": 20
+    },
+    {
+      "desc": "[user] asked [other] for advice",
+      "othAuraAff": 15
+    },
+
+
+
+    {  
+        "desc": "[user] [adverb] slipped on the ice, and [other] stepped over them like they were floor loot", 
+        "healthAff": -10, 
+        "othAuraAff": 20, 
+        "defense": true 
+    },
+    { 
+        "desc": "[user] [adverb] ate 5 [health] off the ground to try and impress [other]", 
+        "healthAff": 20, 
+        "auraAff": -20 
+    },
+    { 
+        "desc": "[user] gave [other] their only coat and is now [adverb]shivering", 
+        "healthAff": -15, 
+        "auraAff": 10, 
+        "othHealthAff": 15 
+    },
+    { 
+        "desc": "[user] performed CPR on [other], who was actually just taking a nap", 
+        "auraAff": -20, 
+        "othHealthAff": -5 
+    },
+    { 
+        "desc": "[user] sneezed directly into [other]'s hot cocoa, and [other] drank it anyway", 
+        "auraAff": -10, 
+        "othHealthAff": -15 
+    },
+    { 
+        "desc": "[user] [adverb]ate an entire gingerbread house. Turns out it was [other]'s shelter", 
+        "healthAff": 25, 
+        "othAuraAff": -20 
+    },
+    { 
+        "desc": "[user] challenged a [animal] to a dance off, broke an ankle, and still won", 
+        "healthAff": -20, 
+        "auraAff": 30 
+    },
+    { 
+        "desc": "[user] tried to heal [other] with a kiss", 
+        "auraAff": -15, 
+        "othHealthAff": 1
+    },
+    { 
+        "desc": "[user] and [other] bonked heads while [adverb]fighting", 
+        "auraAff": -15, 
+        "othAuraAff": -15 
     }
-]
+
+
+
+
+], 
+    "cornActions" : [
+    {
+        "desc": "[user] unwrapped [item] in the cornucopia, then [adverb]bolted away",
+        "gotItem" : true,
+        "healthAff" : 0
+    },{
+        "desc": "[user] [adverb]unwrapped a giant present at the cornucopia, finding [item], then escaped before anyone noticed",
+        "gotItem": true,
+        "healthAff": 0
+    },{
+        "desc": "[user] [adverb]fought over [item] in the cornucopia with [other], [user] eventually grabbed it and ran out",
+        "gotItem" : true,
+        "healthAff" : -40
+    },{
+        "desc": "[user] grabbed [item] from a pile of gifts in the cornucopia, but [other] [adverb]attacked them as they fled",
+        "gotItem": true,
+        "healthAff": -25
+    },{
+        "desc": "[user] ran into the cornucopia, but got [adverb]attacked by [other]. [user] decided to run out immediately",
+        "gotItem" : false,
+        "healthAff" : -40
+    },{
+        "desc": "[user] ripped open a decoy present at the cornucopia that [adverb]exploded with coal dust",
+        "gotItem": false,
+        "healthAff": -25
+    },{
+        "desc": "[user] stared down [other] over a pile of presents, forcing [other] to back off while [user] took [item]",
+        "gotItem": true,
+        "healthAff": 0
+    },{
+        "desc": "[user] got tangled in a string of Christmas lights at the cornucopia while [other] [adverb]slashed at them",
+        "gotItem": false,
+        "healthAff": -40
+    },{
+      "desc": "[user] [adverb]snatched [item] from the edge of the cornucopia and didn't look back",
+      "gotItem": true,
+      "healthAff": 0
+    },
+    {
+      "desc": "[user] found a box labeled FRAGILE, pulled out [item], and left the leg lamp behind",
+      "gotItem": true,
+      "healthAff": 0
+    },
+    {
+      "desc": "[user] played tug-of-war with [other] over [item] until the box ripped and [user] won",
+      "gotItem": true,
+      "healthAff": -25
+    },
+    {
+      "desc": "[user] dove for a shiny present, but [other] [adverb]smacked them away",
+      "gotItem": false,
+      "healthAff": -35
+    },
+    {
+      "desc": "[user] [adverb]opened a present and a very angry [animal] launched out of it",
+      "gotItem": false,
+      "healthAff": -35
+    },
+    {
+      "desc": "[user] crawled under the Christmas tree and slipped out with [item] unseen",
+      "gotItem": true,
+      "healthAff": 0
+    },{
+      "desc": "[user] [adverb]grabbed [item] and ran",
+      "gotItem": true,
+      "healthAff": 0
+    },
+    {
+      "desc": "[user] found [item] near the cornucopia",
+      "gotItem": true,
+      "healthAff": 0
+    },
+    {
+      "desc": "[user] [adverb]fought [other] for [item] and won",
+      "gotItem": true,
+      "healthAff": -20
+    },
+    {
+      "desc": "[user] [adverb]searched the cornucopia but found nothing",
+      "gotItem": false,
+      "healthAff": 0
+    },
+    {
+      "desc": "[user] was [adverb]attacked by [other] and ran away",
+      "gotItem": false,
+      "healthAff": -30
+    }
+],  "fleeActions" : [
+    {
+        "desc": "[user] ignored all the presents and [adverb]fled straight into the woods"
+    },{
+        "desc": "[user] [adverb]ran far away from the cornucopia"
+    },{
+        "desc": "[user] safely escaped the cornucopia and began their master plan"
+    },{
+        "desc": "[user] [adverb]sprinted away from the middle Christmas tree into safety"
+    },{
+        "desc": "[user] [adverb]bolted away from the cornucopia"
+    },{
+      "desc": "[user] took one look at the chaos and said I'm out of here bruh"
+    },
+    {
+      "desc": "[user] slid down a snowy hill on their stomach away from the cornucopia"
+    },
+    {
+      "desc": "[user] dug a tunnel through the snow to get away from the chaos"
+    },
+    {
+      "desc": "[user] followed a glowing red nose into the fog"
+    },
+    {
+      "desc": "[user] [adverb]fled into the woods"
+    },{
+      "desc": "[user] [adverb]ran away"
+    },
+    {
+      "desc": "[user] [adverb]left the cornucopia"
+    },
+    {
+      "desc": "[user] headed into the woods"
+    },
+    {
+      "desc": "[user] walked away quietly"
+    },
+    {
+      "desc": "[user] went to find shelter"
+    }
+], "adverbs": [
+    "aggressively ",
+    "vigorously ",
+    "shamefully ",
+    "effortlessly ",
+    "ferociously ",
+    "relentlessly ",
+    "fiercely ",
+    "recklessly ",
+    "desperately ",
+    "frantically ",
+    "gracefully ",
+    "seamlessly ",
+    "boldly ",
+    "ruthlessly ",
+    "enthusiastically ",
+    "passionately ",
+    "heavily ",
+    "wildly ",
+    "swiftly ",
+    "clumsily ",
+    "awkwardly ",
+    "triumphantly ",
+    "dramatically ",
+    "cautiously ",
+    "eagerly ",
+    "violently ",
+    "smoothly ",
+    "hastily ",
+    "proudly ",
+    "bitterly "
+  ]
+}

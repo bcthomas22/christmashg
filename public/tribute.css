@@ -1,0 +1,80 @@
+/* Loaded after launchRoom.css */
+main > .bauble { display: inline-block; }
+
+.stats { display: flex; justify-content: center; gap: 12px; }
+.stats div {
+    flex: 1;
+    padding: 12px;
+    border: 3px double var(--gold);
+    border-radius: 16px;
+    background: var(--pine);
+}
+.stats dd { margin: 0; font-size: 2.2rem; font-weight: 700; }
+.stats meter { width: 100%; }
+
+#gifts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+.items { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 16px; }
+.item {
+    padding: 16px;
+    border-top: 10px solid var(--berry);
+    border-radius: 12px;
+    background: var(--snow);
+    color: var(--night);
+}
+.item h3 { margin: 12px 0 0; }
+.item p { margin: 4px 0; }
+.item-image {
+    aspect-ratio: 1;
+    border: 2px dashed var(--pine);
+    border-radius: 10px;
+}
+.item-image img { width: 90%; height: 90%; object-fit: contain; border-radius: 8px; margin-top: 8px }
+
+.logs { list-style: none; padding: 0; text-align: left; }
+.logs li, .summary {
+    margin-top: 10px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    background: var(--snow);
+    color: var(--night);
+    line-height: 1.6;
+    font-size: 1.2rem;
+}
+.logs small { color: #555; }
+.recent li { border-left: 8px solid var(--berry); font-size: 1.25rem; }
+
+.timers { display: flex; justify-content: center; gap: 12px; margin: 20px 0; }
+.timers div { flex: 1; padding: 10px; border: 2px dashed var(--gold); border-radius: 12px; }
+.timer {
+    display: block;
+    font-family: "Mountains of Christmas", cursive;
+    font-size: 2.4rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 2px;
+    padding: 1px 8px;
+    border: 2px dashed currentColor;
+    border-radius: 999px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.stat svg { width: 20px; height: 20px; fill: currentColor; }
+.stat img { width: 20px; height: 20px; border-radius: 6px; object-fit: contain; }
+
+.stats svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+    vertical-align: middle;
+    filter: drop-shadow(0 0 2px #fff);
+}
+
+.logs li.death { background: #ffe5e5; border-left: 16px solid var(--berry); }
+.death small { color: #333; }
+.death .stat { background: #fff; }

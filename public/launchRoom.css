@@ -1,0 +1,176 @@
+:root {
+    --night: #0f2a3a;
+    --pine: #1f5c45;
+    --snow: #f4f8fb;
+    --berry: #b3203a;
+    --gold: #f0c35a;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Nunito, Arial, sans-serif;
+    color: var(--snow);
+    background: linear-gradient(#081a2b, var(--night));
+    text-align: center;
+}
+
+/* candy cane trim */
+body::before {
+    content: "";
+    display: block;
+    height: 14px;
+    background: repeating-linear-gradient(45deg, var(--berry) 0 16px, var(--snow) 16px 32px);
+}
+
+.snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(3px 3px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 140px 110px, #fffc, transparent),
+        radial-gradient(2px 2px at 90px 190px, #fff9, transparent);
+    background-size: 220px 240px;
+    animation: fall 12s linear infinite;
+}
+@keyframes fall { to { background-position: 0 240px, 0 240px, 0 240px; } }
+
+main {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+}
+
+h1, h2, #clock { font-family: "Mountains of Christmas", cursive; }
+h1 { font-size: clamp(2.6rem, 8vw, 4.5rem); line-height: 1.05; margin: 0 0 8px; }
+h2 { font-size: 2rem; color: var(--gold); margin: 40px 0 0; }
+.host strong { color: var(--gold); }
+
+.countdown {
+    margin: 28px auto;
+    padding: 12px 20px;
+    border: 3px double var(--gold);
+    border-radius: 16px;
+    background: var(--pine);
+}
+#clock {
+    font-size: clamp(3rem, 12vw, 5rem);
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+}
+
+/* tributes hang as ornaments. Each item draws its own piece of garland,
+   so every row gets a connected swag */
+.garland {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px 0;
+    list-style: none;
+    padding: 0;
+}
+.garland li {
+    position: relative;
+    display: flex;
+    flex: 0 0 140px;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 8px 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 40' preserveAspectRatio='none' fill='none' stroke-linecap='round'%3E%3Cpath d='M0 8Q70 32 140 8' stroke='%231f5c45' stroke-width='11'/%3E%3Cpath d='M0 8Q70 32 140 8' stroke='%232f7d57' stroke-width='18' stroke-dasharray='1.5 4' stroke-linecap='butt'/%3E%3Cpath d='M0 5Q70 29 140 5' stroke='%234fa577' stroke-width='3' stroke-dasharray='2 6'/%3E%3Cpath d='M12 12h.1M40 19h.1M100 19h.1M128 12h.1' stroke='%23f0c35a' stroke-width='6'/%3E%3C/svg%3E") top / 100% 40px no-repeat;
+}
+/* twisted gold cord */
+.garland li::before {
+    content: "";
+    width: 3px;
+    height: 28px;
+    background: repeating-linear-gradient(45deg, var(--gold) 0 2px, #fff1c2 2px 4px);
+}
+.garland li:nth-child(even)::before { height: 56px; }
+/* red bow where the cord is tied */
+.garland li::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: calc(50% - 13px);
+    width: 26px;
+    height: 16px;
+    background: radial-gradient(circle, var(--gold) 0 3px, var(--berry) 4px);
+    clip-path: polygon(0 0, 50% 30%, 100% 0, 100% 100%, 50% 70%, 0 100%);
+}
+
+/* ornament, shared by every page that loads this file */
+.bauble {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    margin-top: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--snow);
+    background:
+        radial-gradient(circle at 32% 28%, #fff 0 5%, #fff6 12%, transparent 28%),
+        radial-gradient(circle at 35% 30%, transparent 45%, #0007),
+        linear-gradient(transparent 46%, var(--gold) 46% 50%, #fff5 50% 62%, var(--gold) 62% 66%, transparent 66%),
+        var(--color);
+}
+.bauble::before,
+.bauble::after {
+    content: "";
+    position: absolute;
+}
+/* metal cap */
+.bauble::before {
+    left: 33%;
+    bottom: 94%;
+    width: 34%;
+    height: 18%;
+    border-radius: 3px 3px 0 0;
+    background: repeating-linear-gradient(90deg, #b8892e 0 2px, var(--gold) 2px 4px);
+}
+/* hanging loop */
+.bauble::after {
+    left: 37%;
+    bottom: 108%;
+    width: 20%;
+    height: 18%;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+}
+.garland .bauble { margin-top: 15px; }
+.tag {
+    margin-top: 8px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: var(--snow);
+    color: var(--night);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 44px;
+}
+.button {
+    padding: 14px 28px;
+    border-radius: 999px;
+    background: var(--berry);
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+.button.gold { background: var(--gold); color: var(--night); }
+.button:hover { filter: brightness(1.12); }
+.button:focus-visible { outline: 3px solid var(--snow); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .snow { animation: none; }
+}
