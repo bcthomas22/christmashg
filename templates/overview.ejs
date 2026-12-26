@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena Overview</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@600;800&display=swap">
+    <link rel="stylesheet" href="/overview.css">
+</head>
+<body data-theme="0">
+    <div id="board" data-dead="<%= deadCount %>" data-next="<%= nextMoveMs ?? "" %>">
+        <header>
+            <div class="sticker title">
+                <h1><% if (victor) { %>Victor: <span style="color: <%= victor.color %>"><%= victor.name %></span><% } else { %>Christmas Hunger Games<% } %></h1>
+            </div>
+            <div class="sticker stat"><small>Tributes left</small><b><%= aliveCount %>/<%= total %></b></div>
+            <div class="sticker stat"><small>Fallen</small><b><%= deadCount %></b></div>
+            <div class="sticker stat"><small><%= clock.label %></small><b id="clock" data-ms="<%= clock.ms %>" data-direction="<%= clock.direction %>">--:--</b></div>
+        </header>
+
+        <section class="boards">
+            <% boards.forEach(board => { %>
+                <div class="sticker">
+                    <h2><i>To:</i> <%= board.title %></h2>
+                    <ol>
+                        <% board.rows.forEach(r => { %>
+                            <li><span style="color: <%= r.color %>"><%= r.name %></span><b><%= r.value %></b></li>
+                        <% }) %>
+                        <% if (!board.rows.length) { %><li>Nobody yet</li><% } %>
+                    </ol>
+                </div>
+            <% }) %>
+        </section>
+
+        <section class="sticker feed">
+            <h2><i>From:</i> The Arena</h2>
+            <ul>
+                <% logs.forEach(l => { %>
+                    <li class="<%= l.death ? "death" : "" %>"><div><%- l.html %> <small><%= l.ago %> ago</small></div></li>
+                <% }) %>
+            </ul>
+        </section>
+    </div>
+
+    <div id="hint" hidden>Click once to turn on the cannon</div>
+
+    <script>
+        // ---- sound ----
+        const audio = new AudioContext();
+        const hint = document.querySelector("#hint");
+        let cannon = null;
+
+        fetch("/sounds/cannon.mp3")
+            .then(r => { if (!r.ok) throw new Error("cannon.mp3 not found"); return r.arrayBuffer(); })
+            .then(data => audio.decodeAudioData(data))
+            .then(buffer => { cannon = buffer; })
+            .catch(console.error);
+
+        const updateHint = () => { hint.hidden = audio.state === "running"; };
+        audio.onstatechange = updateHint;
+        setTimeout(updateHint, 500);
+        document.addEventListener("click", () => audio.resume());
+
+        function fire(times) {
+            if (!cannon || audio.state !== "running") return;
+            for (let i = 0; i < times; i++) {
+                const source = audio.createBufferSource();
+                source.buffer = cannon;
+                source.connect(audio.destination);
+                source.start(audio.currentTime + i * 1.5);
+            }
+        }
+
+        // ---- clock ----
+        let loadedAt = Date.now();
+        const pad = (n) => String(n).padStart(2, "0");
+        function tick() {
+            const clock = document.querySelector("#clock");
+            const ms = Number(clock.dataset.ms) + Number(clock.dataset.direction) * (Date.now() - loadedAt);
+            const s = Math.max(0, Math.floor(ms / 1000));
+            const h = Math.floor(s / 3600);
+            clock.textContent = (h ? h + ":" : "") + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60);
+        }
+        setInterval(tick, 250);
+        tick();
+
+        // ---- refresh in place, so sound stays turned on ----
+        let deaths = Number(document.querySelector("#board").dataset.dead);
+
+        function schedule() {
+            const next = document.querySelector("#board").dataset.next;
+            const wait = next === "" ? 10000 : Math.min(10000, Math.max(1000, Number(next) + 500));
+            setTimeout(refresh, wait);
+        }
+
+        async function refresh() {
+            try {
+                const res = await fetch("/overview", { cache: "no-store" });
+                if (!res.ok) throw new Error(res.status);
+                const page = new DOMParser().parseFromString(await res.text(), "text/html");
+                const board = page.querySelector("#board");
+                const now = Number(board.dataset.dead);
+
+                document.querySelector("#board").replaceWith(board);
+                loadedAt = Date.now();
+                tick();
+
+                if (now > deaths) fire(now - deaths);
+                deaths = now;
+            } catch (err) {
+                console.error(err); // keep the old screen and try again
+            }
+            schedule();
+        }
+        schedule();
+
+        // change sticker colors every 20 seconds
+        setInterval(() => {
+            document.body.dataset.theme = (Number(document.body.dataset.theme) + 1) % 4;
+        }, 20000);
+    </script>
+</body>
+</html>

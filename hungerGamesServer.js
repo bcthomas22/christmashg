@@ -476,6 +476,63 @@ router.get("/resetAll", async (req, res) => {
     res.redirect("/");
 })
 
+// Replace your existing router.get("/overview", ...) with this.
+router.get("/overview", async (req, res) => {
+    const tributes = (await Tribute.find().lean()).map(t => ({
+        ...t,
+        color: /^(#[0-9a-f]{3,8}|[a-z]+)$/i.test(t.color) ? t.color : "#b3203a",
+    }));
+    const alive = tributes.filter(t => t.health > 0);
+    const dead = tributes.filter(t => t.health <= 0);
+
+    const moves = {};
+    actionLogs.forEach(l => { if (l.name) moves[l.name] = (moves[l.name] ?? 0) + 1; });
+
+    const top = (list, value, ascending = false) => list
+        .map(t => ({ name: t.name, color: t.color, value: value(t) }))
+        .sort((a, b) => ascending ? a.value - b.value : b.value - a.value)
+        .slice(0, 3);
+
+    const boards = [
+        { title: "Healthiest", rows: top(alive, t => t.health) },
+        { title: "In Danger", rows: top(alive, t => t.health, true) },
+        { title: "Most Active", rows: top(tributes, t => moves[t.name] ?? 0).filter(r => r.value) },
+        { title: "Top Hunters", rows: top(tributes, t => t.kills).filter(r => r.value) },
+        { title: "Most Aura", rows: top(alive, t => t.aura) },
+        {
+            title: "Recently Fallen",
+            rows: top(dead, t => t.placement ?? 999, true)
+                .map(r => ({ ...r, value: r.value === 999 ? "" : "#" + r.value })),
+        },
+    ];
+
+    // clock: counts down before the game, up during it, and stops at the end
+    let clock = { label: "Starting soon", ms: 0, direction: 0 };
+    if (!gameStarted && startingTime) {
+        clock = { label: "Starts in", ms: Math.max(0, startingTime - Date.now()), direction: -1 };
+    } else if (gameStarted && startingTime) {
+        const end = gameOver ? actionLogs.at(-1)?.time ?? new Date() : new Date();
+        clock = { label: "Time elapsed", ms: end - startingTime, direction: gameOver ? 0 : 1 };
+    }
+
+    res.render("overview", {
+        boards,
+        clock,
+        aliveCount: alive.length,
+        deadCount: dead.length,
+        total: tributes.length,
+        victor: gameOver ? alive[0] ?? null : null,
+        logs: actionLogs.slice(-10).reverse().map(l => ({
+            html: l.log,
+            ago: timeAgo(l.time),
+            death: Boolean(l.died || l.killedOther),
+        })),
+        nextMoveMs: gameStarted && !gameOver && alive.length
+            ? Math.max(0, Math.min(...alive.map(t => new Date(t.nextMove).getTime())) - Date.now())
+            : null,
+    });
+});
+
 app.use("/", router);
 app.listen(7003);
 process.stdin.setEncoding("utf8");

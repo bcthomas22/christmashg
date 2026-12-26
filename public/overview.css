@@ -1,0 +1,109 @@
+/* Gift tag sticker sheet. Sized for a landscape screen */
+body { --paper: #a81f32; --accent: #1e6b47; --trim: #c62f3b; }
+body[data-theme="1"] { --paper: #17573a; --accent: #c62f3b; --trim: #1e7a46; }
+body[data-theme="2"] { --paper: #23508f; --accent: #2f63c4; --trim: #5bc0eb; }
+body[data-theme="3"] { --paper: #9a7418; --accent: #7b1e3a; --trim: #d4a017; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+    font-family: Nunito, Arial, sans-serif;
+    font-weight: 600;
+    color: #222;
+    cursor: none;
+    background-color: var(--paper);
+    background-image:
+        radial-gradient(circle, #fff5 0 4px, transparent 5px),
+        repeating-linear-gradient(45deg, transparent 0 40px, #ffffff14 40px 60px);
+    background-size: 70px 70px, auto;
+    transition: background-color 2s;
+}
+
+#board {
+    display: grid;
+    grid-template: "head head" auto "boards feed" minmax(0, 1fr) / 1.3fr 1fr;
+    gap: 2.4vmin;
+    height: 100vh;
+    padding: 2.4vmin;
+}
+
+/* die-cut sticker: white edge, colored line, stitched inner line */
+.sticker {
+    position: relative;
+    min-height: 0;
+    padding: 1.4vmin 1.8vmin;
+    background: #fffdf7;
+    border: 0.6vmin solid var(--trim);
+    border-radius: 2.4vmin;
+    outline: 2px dashed var(--accent);
+    outline-offset: -1.4vmin;
+    box-shadow: 0 0 0 0.7vmin #fff, 0 1vmin 2vmin #0006;
+    transition: border-color 2s, outline-color 2s;
+}
+/* holly in the corner */
+.sticker::after {
+    content: "";
+    position: absolute;
+    top: -1vmin;
+    right: 0;
+    width: 2vmin;
+    height: 2vmin;
+    border-radius: 50%;
+    background: #c62f3b;
+    box-shadow: -1.5vmin 0.5vmin #a8172a, -3.2vmin -0.2vmin 0 0.3vmin #1e6b47, 1.4vmin 1.2vmin 0 0.3vmin #2d8a58;
+}
+
+header { grid-area: head; display: flex; gap: 2.4vmin; text-align: center; }
+.title { flex: 1; display: flex; align-items: center; justify-content: center; }
+h1, h2, h2 i, .stat b { font-family: "Mountains of Christmas", cursive; }
+h1 { font-size: 5.5vmin; color: var(--accent); }
+.stat { min-width: 18vmin; }
+.stat small { display: block; font-size: 1.8vmin; }
+.stat b { font-size: 5vmin; font-variant-numeric: tabular-nums; }
+
+.boards {
+    grid-area: boards;
+    display: grid;
+    grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+    gap: 2.4vmin;
+    min-height: 0;
+}
+.boards .sticker:nth-child(odd) { rotate: -0.6deg; }
+.boards .sticker:nth-child(even) { rotate: 0.6deg; }
+
+h2 { font-size: 3.2vmin; color: var(--accent); }
+h2 i { font-size: 2.4vmin; color: #777; }
+
+ol { list-style: none; font-size: 2.4vmin; }
+ol li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1vmin;
+    border-bottom: 2px solid #ddd;
+    line-height: 1.65;
+    font-weight: 800;
+}
+ol span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+.feed { grid-area: feed; display: flex; flex-direction: column; }
+.feed ul { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(10, minmax(0, 1fr)); list-style: none; }
+.feed li { display: flex; align-items: center; overflow: hidden; border-bottom: 2px solid #ddd; font-size: 1.8vmin; line-height: 1.25; }
+/* names carry an inline size in the logs; shrink them to fit the screen */
+.feed span { font-size: 1.05em !important; }
+.feed small { color: #666; }
+.feed li.death { background: #f5b5b9; border-radius: 1vmin; padding: 0 0.8vmin; }
+
+#hint {
+    position: fixed;
+    bottom: 1vmin;
+    left: 50%;
+    translate: -50%;
+    padding: 1vmin 2vmin;
+    border-radius: 99px;
+    background: #111d;
+    color: #fff;
+    cursor: pointer;
+}
+[hidden] { display: none; }
