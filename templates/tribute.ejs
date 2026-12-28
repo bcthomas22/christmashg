@@ -36,6 +36,8 @@
             <a class="button gold" data-action="sendHealth">Send health</a>
         </div>
 
+        <nav><a class="button gold" href="/">Arena</a></nav>
+
         <h2>Items</h2>
         <div class="items">
             <% items.forEach(item => { %>
@@ -69,8 +71,6 @@
             <h2>Earlier events</h2>
             <ul class="logs"><%- olderLogs.map(logItem).join("") %></ul>
         <% } %>
-
-        <nav><a class="button gold" href="/">Home</a></nav>
     </main>
 
     <script>
